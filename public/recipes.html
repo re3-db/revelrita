@@ -944,7 +944,9 @@ async function init(){
     const SHELF_INBOX = [
       {id: 's-eggs', key: 'egg-white', name: 'Eggs', level: 'full', note: '', at: 1795641200001},
       {id: 's-salt', key: 'salt', name: '', level: 'full', note: '', at: 1795641200002},
-      {id: 's-st-germain', key: 'st-germain', name: 'St-Germain', level: 'full', note: '', at: 1795641200003}
+      {id: 's-st-germain', key: 'st-germain', name: 'St-Germain', level: 'full', note: '', at: 1795641200003},
+      {id: 's-ancho-reyes-verde', key: 'ancho-reyes-verde', name: 'Ancho Reyes Verde', level: 'full', note: '', at: 1795641200004},
+      {id: 's-sesame-oil', key: 'sesame-oil', name: '', level: 'full', note: '', at: 1795641200005}
     ];
     const newItems = SHELF_INBOX.filter(it => !S.imported.includes('item:' + it.id) && !S.items.some(x => x.key === it.key && x.level !== 'out'));
     if (newItems.length){
