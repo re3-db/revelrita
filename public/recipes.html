@@ -961,7 +961,10 @@ async function init(){
       {id: 's-sesame-oil', key: 'sesame-oil', name: '', level: 'full', note: '', at: 1795641200005},
       {id: 's-agave', key: 'agave', name: '', level: 'full', note: '', at: 1795641200006},
       {id: 's-jalapeno', key: 'jalapeno', name: '', level: 'full', note: '', at: 1795641200007},
-      {id: 's-tequila-reposado', key: 'tequila-reposado', name: 'Reposado tequila', level: 'full', note: '', at: 1795641200008}
+      {id: 's-tequila-reposado', key: 'tequila-reposado', name: 'Reposado tequila', level: 'full', note: '', at: 1795641200008},
+      {id: 's-rye', key: 'rye', name: '', level: 'full', note: '', at: 1795641200009},
+      {id: 's-chocolate-bitters', key: 'chocolate-bitters', name: '', level: 'full', note: '', at: 1795641200010},
+      {id: 's-maraschino', key: 'maraschino', name: '', level: 'full', note: '', at: 1795641200011}
     ];
     const newItems = SHELF_INBOX.filter(it => !S.imported.includes('item:' + it.id) && !S.items.some(x => x.key === it.key && x.level !== 'out'));
     if (newItems.length){
