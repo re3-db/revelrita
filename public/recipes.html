@@ -209,6 +209,9 @@ label.lbl{display:grid; gap:6px; font-family:var(--f-sans); font-weight:700; fon
 .tile.dark{background:var(--strong); color:var(--on-strong)}
 .tile.plain{background:var(--card); border:1.5px solid var(--sand); color:var(--fg)}
 .back{justify-self:start}
+.assume{display:flex; gap:12px; align-items:flex-start; background:var(--card); border:1.5px solid var(--sand); border-radius:var(--r-card); padding:16px 18px; font-size:15.5px; cursor:pointer}
+.assume input{width:20px; height:20px; margin-top:3px; accent-color:var(--orange); flex:none}
+.assume b{font-family:var(--f-sans); font-weight:700}
 .linkish{background:none; border:0; padding:0; margin:0; font:inherit; color:inherit; text-align:left; cursor:pointer}
 .linkish:hover{text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px}
 .makes.linkish{font-family:var(--f-sans); font-weight:600; font-size:13px; color:var(--muted)}
@@ -337,6 +340,7 @@ dialog::backdrop{background:rgba(13,34,50,.5)}
     <div>
       <div class="head"><div><h2>Your shelf.</h2><p class="sub">Search for a bottle to add it, or tap the quick-add chips below. Set the level when something runs low so it lands on your shopping list.</p></div></div>
     </div>
+    <label class="assume" for="assume-pantry"><input type="checkbox" id="assume-pantry"> <span><b>I always have the non-alcoholic stuff.</b> Juices, syrups, mixers, fresh fruit and herbs, eggs and pantry items count as on hand, so only liquor is checked against your shelf. Mark one Out and it won’t count.</span></label>
     <div class="addbox" data-write>
       <input class="input" id="add-q" type="search" autocomplete="off" placeholder="Add a bottle: try “Campari”, “rye” or “limes”" aria-label="Search bottles and ingredients to add">
       <button class="btn dark" id="add-custom" type="button">Add with details</button>
@@ -808,7 +812,7 @@ const toastEl = $('#toast'); let toastT;
 function toast(msg){ toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => toastEl.hidden = true, 2600); }
 
 /* ---------- state ---------- */
-const S = {items: [], shopping: [], mine: [], fav: [], imported: [], hidden: [], photos: {}, menu: [], servings: 1, ready: false, readOnly: false};
+const S = {items: [], shopping: [], mine: [], fav: [], imported: [], hidden: [], assumePantry: true, photos: {}, menu: [], servings: 1, ready: false, readOnly: false};
 
 /* Recipes Claude adds in code (Helen can't be written to from outside). On her next logged-in
    visit each one moves into her saved recipes, starred, and its id goes into prefs.imported so a
@@ -856,9 +860,15 @@ const INBOX = [
 ];
 const UI = {tab: 'drinks', picked: false, detail: null, filter: null, base: '', style: '', ing: '', q: '', pair: null, openCats: new Set(['spirits'])};
 
+const PANTRY_CATS = ['syrups', 'fresh', 'mixers', 'other'];
 function haveSet(){
   const H = new Set();
   for (const it of S.items){ if (it.level === 'out') continue; const c = I[it.key]; if (!c) continue; H.add(c.k); c.g.forEach(g => H.add(g)); }
+  // With "I always have the non-alcoholic stuff" on, everything that isn't liquor counts as on hand
+  if (S.assumePantry){
+    const out = new Set(S.items.filter(x => x.level === 'out').map(x => x.key));
+    for (const c of Object.values(I)) if (PANTRY_CATS.includes(c.c) && !out.has(c.k)){ H.add(c.k); c.g.forEach(g => H.add(g)); }
+  }
   return H;
 }
 const specOk = (spec, H) => specAlts(spec).some(k => H.has(k));
@@ -890,7 +900,7 @@ function setNote(t, link){
   n.hidden = !t && !link;
 }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-const sectionValue = s => s === 'prefs' ? {fav: S.fav, imported: S.imported, hidden: S.hidden} : s === 'menu' ? {ids: S.menu, servings: S.servings} : S[COLS[s]];
+const sectionValue = s => s === 'prefs' ? {fav: S.fav, imported: S.imported, hidden: S.hidden, assumePantry: S.assumePantry} : s === 'menu' ? {ids: S.menu, servings: S.servings} : S[COLS[s]];
 const saving = {};
 function save(section){
   if (S.readOnly) return;
@@ -910,6 +920,7 @@ const ops = {
   setFav(fav){ S.fav = fav; renderAll(); save('prefs'); },
   setMenu(ids, servings){ S.menu = ids; S.servings = servings; renderAll(); save('menu'); }
 };
+$('#assume-pantry').addEventListener('change', e => { S.assumePantry = e.target.checked; renderAll(); save('prefs'); toast(S.assumePantry ? 'Juices, syrups and mixers now count as on hand.' : 'Only what’s on your shelf counts now.'); });
 function applyReadOnly(){ document.querySelectorAll('[data-write]').forEach(n => n.hidden = S.readOnly); renderAll(); }
 
 async function init(){
@@ -926,6 +937,7 @@ async function init(){
     S.photos = d.photos && typeof d.photos === 'object' ? d.photos : {};
     S.imported = Array.isArray(d.prefs?.imported) ? d.prefs.imported : [];
     S.hidden = Array.isArray(d.prefs?.hidden) ? d.prefs.hidden : [];
+    S.assumePantry = d.prefs?.assumePantry !== false;
     // Amari used to be one type; give saved bottles their own by name, once
     const AMARI = [[/averna/i, 'amaro-averna'], [/nonino/i, 'amaro-nonino'], [/montenegro/i, 'amaro-montenegro'], [/ramazzotti/i, 'amaro-ramazzotti'], [/angeleno/i, 'amaro-angeleno'], [/meletti/i, 'amaro-meletti'], [/cynar/i, 'amaro-cynar'], [/braulio/i, 'amaro-braulio'], [/lucano/i, 'amaro-lucano'], [/ciociaro/i, 'amaro-ciociaro']];
     let retyped = false;
@@ -1018,7 +1030,7 @@ function renderQuick(){
     const ks = Object.values(I).filter(c => c.c === cid);
     const missing = ks.filter(c => !owned.has(c.k));
     const d = el('details', {open: UI.openCats.has(cid) || null},
-      el('summary', {}, cl, el('small', {text: missing.length ? missing.length + ' not on your shelf' : 'All here'})),
+      el('summary', {}, cl, el('small', {text: S.assumePantry && PANTRY_CATS.includes(cid) ? 'Counted as on hand' : missing.length ? missing.length + ' not on your shelf' : 'All here'})),
       el('div', {class: 'chips'}, missing.length ? missing.map(c => el('button', {type: 'button', class: 'chip', onclick: () => addKey(c.k)}, el('span', {class: 'plus', 'aria-hidden': 'true', text: '+'}), c.l)) : el('span', {class: 'muted', text: 'You have every one of these.'})));
     d.addEventListener('toggle', () => { d.open ? UI.openCats.add(cid) : UI.openCats.delete(cid); });
     q.append(d);
@@ -1671,6 +1683,7 @@ window.addEventListener('hashchange', () => go(location.hash.slice(1), false));
 
 function renderAll(){
   const E = evaluate();
+  $('#assume-pantry').checked = S.assumePantry; $('#assume-pantry').disabled = S.readOnly;
   const openList = S.shopping.filter(s => !s.done).length; $('#ct-shop').textContent = openList ? ' ' + openList : '';
   if (UI.tab === 'shelf'){ renderShelf(E); renderQuick(); }
   if (UI.tab === 'drinks') renderDrinks(E);

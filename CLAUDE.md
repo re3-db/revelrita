@@ -247,6 +247,10 @@ scaled specs and a prep list, shopping list, pairings). Not linked from the site
   crushed / blended / hot from the method unless the recipe sets `ice` (the editor's Ice field).
   Icons are the static SVG paths in `ICON`.
 - `SHELF_INBOX` (in `init`) adds items to her shelf from code, once, like `INBOX` does for recipes.
+- "I always have the non-alcoholic stuff" (Shelf tab, `prefs.assumePantry`, on unless she turns it
+  off): `haveSet` then counts every catalog item in `PANTRY_CATS` (syrups, fresh, mixers, pantry) as
+  on hand unless she marked it Out, so only liquor (spirits, liqueurs, vermouth/wine, bitters) is
+  checked against her bottles.
 - It is one self-contained page, `public/recipes.html` (vanilla JS, its own CSS and Revelrita
   tokens, no Tailwind or `globals.css`), served at `/recipes` by a rewrite in `next.config.ts`.
   The ingredient catalog, recipe book (`RAW`), styles (`STY`) and flavor notes live in its script.
