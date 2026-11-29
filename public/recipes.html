@@ -964,11 +964,17 @@ async function init(){
       {id: 's-tequila-reposado', key: 'tequila-reposado', name: 'Reposado tequila', level: 'full', note: '', at: 1795641200008},
       {id: 's-rye', key: 'rye', name: '', level: 'full', note: '', at: 1795641200009},
       {id: 's-chocolate-bitters', key: 'chocolate-bitters', name: '', level: 'full', note: '', at: 1795641200010},
-      {id: 's-maraschino', key: 'maraschino', name: '', level: 'full', note: '', at: 1795641200011}
+      {id: 's-maraschino', key: 'maraschino', name: '', level: 'full', note: '', at: 1795641200011},
+      {id: 's-vanilla-vodka', key: 'vodka', name: 'Vanilla vodka', level: 'full', note: 'Vanilla-flavored', at: 1795641200012, separate: true},
+      {id: 's-coffee-liqueur', key: 'coffee-liqueur', name: '', level: 'full', note: '', at: 1795641200013},
+      {id: 's-creme-de-violette', key: 'creme-de-violette', name: '', level: 'full', note: '', at: 1795641200014}
     ];
-    const newItems = SHELF_INBOX.filter(it => !S.imported.includes('item:' + it.id) && !S.items.some(x => x.key === it.key && x.level !== 'out'));
+    // `separate` items (a second bottle of a type she already has) match by name instead of by type
+    const newItems = SHELF_INBOX.filter(it => !S.imported.includes('item:' + it.id) && (it.separate
+      ? !S.items.some(x => (x.name || '').toLowerCase() === it.name.toLowerCase())
+      : !S.items.some(x => x.key === it.key && x.level !== 'out')));
     if (newItems.length){
-      S.items.push(...newItems.map(it => ({...it})));
+      S.items.push(...newItems.map(({separate, ...it}) => ({...it})));
       if (d.canEdit){ S.imported = S.imported.concat(newItems.map(it => 'item:' + it.id)); save('items'); save('prefs'); }
     }
     if (d.stored === false) setNote('The bar’s database isn’t connected, so changes can’t be saved right now.');
