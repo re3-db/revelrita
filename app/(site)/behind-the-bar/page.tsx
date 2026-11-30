@@ -8,7 +8,7 @@ import { delay } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Behind the Bar",
   description:
-    "Revelrita: Behind the Bar is in-home craft cocktail bartending around San Diego: a cocktail menu written around you, every drink made to order and served in real glassware.",
+    "Revelrita: Behind the Bar is in-home craft cocktail bartending around San Diego: a menu curated for your occasion, every drink made to order and served in real glassware.",
   alternates: { canonical: "/behind-the-bar" },
 };
 
@@ -30,12 +30,11 @@ export default function BehindTheBarPage() {
           <div className="reveal">
             <p className="eyebrow">Revelrita: Behind the Bar</p>
             <h1 className="mt-[16px]">
-              Cocktails that <em className="font-fancy font-normal italic text-orange">feel like you.</em>
+              Cocktails that <em className="font-fancy font-normal italic text-orange">tell a story.</em>
             </h1>
             <p className="lede">
-              I come to your home and pour a menu written around you: the bourbon your dad swears by, the margarita from
-              your honeymoon, the drink you&apos;ve been meaning to try. Every cocktail made to order and served in real
-              glassware, for the people you love most.
+              There&apos;s an art to curating drinks for the moments that matter. Revelrita: Behind the Bar brings it into
+              your home, with a menu built for your occasion and every cocktail made to order in real glassware.
             </p>
             <a className="btn mt-[26px]" href="#inquire">
               Check your date
@@ -56,7 +55,7 @@ export default function BehindTheBarPage() {
 
       <section className="deep pad">
         <div className="wrap">
-          <h2 className="big reveal">Made slowly, with care.</h2>
+          <h2 className="big reveal">Crafted with your moment in mind.</h2>
           <div className="cols">
             <div className="reveal">
               <svg {...iconProps}>
@@ -66,7 +65,7 @@ export default function BehindTheBarPage() {
               <h3>Made in the moment</h3>
               <p>
                 Nothing batched, nothing waiting in a pitcher. Each drink is measured, shaken or stirred when it&apos;s asked
-                for, because every pour deserves its own moment.
+                for, the way a proper cocktail bar does it.
               </p>
             </div>
             <div className="reveal" style={delay(110)}>
@@ -144,8 +143,8 @@ export default function BehindTheBarPage() {
               <p className="num">01</p>
               <h3>Tell me your story</h3>
               <p>
-                What you love to drink, what you&apos;re celebrating, who will be there. A favorite trip, a family recipe,
-                an inside joke. It all finds its way into the glass.
+                What you like to drink, what you&apos;re celebrating and who will be there. That&apos;s where the menu
+                starts.
               </p>
             </div>
             <div className="step reveal" style={delay(110)}>
