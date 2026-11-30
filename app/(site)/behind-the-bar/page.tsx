@@ -1,15 +1,42 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import ContactLinks from "@/components/ContactLinks";
 import InquiryForm from "@/components/InquiryForm";
+import JsonLd from "@/components/JsonLd";
 import { martiniOldFashionedCheers } from "@/lib/images";
-import { delay } from "@/lib/site";
+import { businessSchema } from "@/lib/schema";
+import { delay, siteUrl } from "@/lib/site";
+
+// The title and description are what Google shows in search results: they lead with what people
+// search for ("private bartender", "craft cocktails at home", "cocktail catering")
+const description =
+  "Hire a private bartender for craft cocktails at home in San Diego. Revelrita: Behind the Bar is in-home cocktail catering for groups of 15 or fewer, with every drink made to order.";
 
 export const metadata: Metadata = {
-  title: "Behind the Bar",
-  description:
-    "Revelrita: Behind the Bar brings craft cocktail service into your home in San Diego. Every menu is designed for your occasion and every drink is made to order.",
+  title: "Private Bartender for In-Home Craft Cocktails in San Diego",
+  description,
   alternates: { canonical: "/behind-the-bar" },
+  openGraph: {
+    title: "Revelrita: Behind the Bar",
+    description,
+    url: "/behind-the-bar",
+    images: "/images/martini-old-fashioned-cheers.jpg",
+  },
+};
+
+/** Tells search engines this page is a service of the business described in lib/schema.ts */
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Revelrita: Behind the Bar",
+  serviceType: "Private bartender",
+  alternateName: ["In-home craft cocktail service", "Private cocktail catering"],
+  description,
+  url: `${siteUrl}/behind-the-bar`,
+  image: `${siteUrl}/images/martini-old-fashioned-cheers.jpg`,
+  provider: { "@id": `${siteUrl}/#business` },
+  areaServed: businessSchema.areaServed,
 };
 
 const iconProps = {
@@ -25,6 +52,7 @@ const iconProps = {
 export default function BehindTheBarPage() {
   return (
     <>
+      <JsonLd data={serviceSchema} />
       <section className="subhero">
         <div className="wrap duo">
           <div className="reveal">
@@ -100,18 +128,37 @@ export default function BehindTheBarPage() {
         </div>
       </section>
 
-      {/* No photo here until there are in-home ones: every current drink photo is in a cup */}
       <section className="pad">
-        <div className="wrap max-w-[820px]">
+        <div className="wrap duo items-start">
           <div className="reveal">
-            <h2 className="big center">The details</h2>
+            <h2 className="big">Made for smaller groups</h2>
+            <p className="lede">
+              Behind the Bar is private bartending for groups of 15 or fewer. That&apos;s the size where every drink gets
+              my full attention.
+            </p>
+            <div className="pills">
+              <span className="pill">Special occasions</span>
+              <span className="pill">Dinner parties</span>
+              <span className="pill">Birthdays</span>
+              <span className="pill">Intimate nights in</span>
+            </div>
+            <p className="mt-[22px] text-muted">
+              Planning something bigger? The{" "}
+              <Link href="/cart" className="text-ember font-semibold">
+                Revelrita cart
+              </Link>{" "}
+              is made for a crowd.
+            </p>
+          </div>
+          <div className="reveal" style={delay(120)}>
+            <h2 className="big">The details</h2>
             <ul className="speclist">
               <li>
                 <span>Where</span>
                 <span>Your home in San Diego</span>
               </li>
               <li>
-                <span>Behind the bar</span>
+                <span>Your bartender</span>
                 <span>Helen</span>
               </li>
               <li>
@@ -119,8 +166,8 @@ export default function BehindTheBarPage() {
                 <span>Craft cocktails made to order</span>
               </li>
               <li>
-                <span>Made for</span>
-                <span>Intimate gatherings at home</span>
+                <span>Group size</span>
+                <span>15 guests or fewer</span>
               </li>
             </ul>
           </div>

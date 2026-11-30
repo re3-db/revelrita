@@ -9,7 +9,7 @@ export const businessSchema = {
   name: "Revelrita",
   legalName: "revelrita LLC",
   description:
-    "Mobile bar cart and bartending service in Cardiff, California. Craft cocktails, mocktails, beer and wine served from a converted pony trailer at weddings, work parties, birthdays, backyard parties and pop-ups across San Diego County.",
+    "Mobile bar cart and bartending service in Cardiff, California. Craft cocktails, mocktails, beer and wine served from a converted pony trailer at weddings, work parties, birthdays, backyard parties and pop-ups across San Diego County. Revelrita: Behind the Bar is its private bartending service for craft cocktails at home.",
   url: siteUrl,
   logo: `${siteUrl}/images/logo-orange.png`,
   image: `${siteUrl}/images/hero-cart-window.jpg`,
@@ -33,7 +33,16 @@ export const businessSchema = {
     "Carlsbad, CA",
     "San Diego County, CA",
   ].map((name) => ({ "@type": "Place", name })),
-  knowsAbout: ["Mobile bar service", "Bartending", "Craft cocktails", "Mocktails", "Wedding bar service", "Event bartending"],
+  knowsAbout: [
+    "Mobile bar service",
+    "Bartending",
+    "Craft cocktails",
+    "Mocktails",
+    "Wedding bar service",
+    "Event bartending",
+    "Private bartending",
+    "In-home cocktail catering",
+  ],
   // Profiles of the business elsewhere: Instagram, Google Business Profile, Yelp
   sameAs: [contact.instagramHref, "https://share.google/8c6W75ANGrv326BsR", "https://www.yelp.com/biz/revelrita-cardiff-2"],
   subjectOf: press.map((f) => ({
