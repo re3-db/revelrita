@@ -45,6 +45,7 @@ export { default as rosemarySmokeCocktail } from "@/public/images/rosemary-smoke
 export { default as signBarMenu } from "@/public/images/sign-bar-menu.jpg";
 export { default as stringLights } from "@/public/images/string-lights.jpg";
 export { default as whiskeySourSunlight } from "@/public/images/whiskey-sour-sunlight.jpg";
+export { default as weddingCocktailHourGrove } from "@/public/images/wedding-cocktail-hour-grove.jpg";
 export { default as weddingOrangeGrove } from "@/public/images/wedding-orange-grove.jpg";
 export { default as windowMenuFlowers } from "@/public/images/window-menu-flowers.jpg";
 
