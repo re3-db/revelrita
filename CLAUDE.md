@@ -287,7 +287,9 @@ scaled specs and a prep list, shopping list, pairings). Not linked from the site
 - Adding recipes for her from code: put them in `INBOX` in `public/recipes.html` (same shape as a
   saved recipe, a stable `id`). On her next logged-in visit each moves into her saved recipes,
   starred, and its id is kept in `prefs.imported`, so one she deletes never comes back. An `INBOX` entry
-  with `noStar: true` moves in without the star (the Storybar menus she's learning, ids `sb-*`).
+  with `noStar: true` moves in without the star. `WITHDRAWN` (in `init`) lists recipe ids that were
+  added and then taken back at her request; they're removed from her saved recipes on load. Ask
+  before adding recipes she only asked to see.
 - Every card has **Edit recipe** once she's logged in. Editing a classic from the book saves her
   copy as a recipe with `overrides: <book id>`; `allRecipes()` shows it in the book version's place
   under the same id (favorites and the menu keep working). "Reset to the original" deletes her copy
