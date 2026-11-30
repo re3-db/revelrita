@@ -106,7 +106,7 @@ export default function HomePage() {
             <Spark />
             <Image src={img.bottlesDrinkware} alt="Bottles and drinkware set out on a bar table" sizes="(max-width: 640px) 100vw, 33vw" />
             <Spark />
-            <Image src={img.pinkSunsetGuests} alt="Guests around the cart under a pink sunset sky" sizes="(max-width: 640px) 100vw, 33vw" />
+            <Image className="object-[100%_50%]" src={img.signBarMenu} alt="The revelrita sign on the cart beside the bar window and a framed bar menu" sizes="(max-width: 640px) 100vw, 33vw" />
           </div>
         </div>
       </section>
