@@ -106,7 +106,8 @@ export default function BehindTheBarPage() {
               </svg>
               <h3>Every detail considered</h3>
               <p>
-                Every drink is measured and made to order with fresh juice and good ice. Nothing is batched.
+                Citrus is pressed the day of and syrups are made from scratch. Each cocktail is built by hand and shaken or
+                stirred to order.
               </p>
             </div>
             <div className="reveal" style={delay(220)}>
