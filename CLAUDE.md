@@ -39,8 +39,10 @@ deploy. A bug that builds does go live.
   behind the client's own bar, craft cocktails made to order (never batched) in real glassware. Keep
   cart photos (and drinks in cups) off that page. Its header photo is Helen's own (a martini and an
   old fashioned in real glass, `martiniOldFashionedCheers`).
-  Its copy is warm and story-led, Helen's pick: a menu written around the people drinking it, the
-  milestones and the ordinary nights. Original wording only, never another bar's.
+  Its copy is about special nights people will remember, never ordinary ones: each drink designed for
+  the occasion, every detail considered, the best drink the guests have had. Plain and confident,
+  never sentimental (Helen finds lines like "the margarita from your honeymoon" cheesy). Original
+  wording only, never another bar's.
 - `components/` holds shared pieces: `Nav` (sticky nav + full-screen menu), `Footer`,
   `ReviewCarousel` / `ReviewCards` / `Stars`, `InquiryForm` (`variant="home" | "book" | "behind"`),
   `DatePicker` (the form's calendar, with a "several possible dates" mode), `PressCards`, `JsonLd`, `HeroSlides`,

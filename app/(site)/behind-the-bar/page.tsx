@@ -60,13 +60,15 @@ export default function BehindTheBarPage() {
           <div className="cols">
             <div className="reveal">
               <svg {...iconProps}>
-                <path d="M8 3h8l-1 4H9z" />
-                <path d="M9 7h6l1 14H8z" />
+                <path d="M6 3h12v18H6z" />
+                <path d="M9 8h6" />
+                <path d="M9 12h6" />
+                <path d="M9 16h4" />
               </svg>
-              <h3>Made in the moment</h3>
+              <h3>Designed for the occasion</h3>
               <p>
-                Nothing batched, nothing waiting in a pitcher. Each drink is measured, shaken or stirred when it&apos;s asked
-                for, the way a proper cocktail bar does it.
+                The menu starts with your event: the season, the setting, the people in the room and what they like to
+                drink. Each cocktail is chosen to fit it.
               </p>
             </div>
             <div className="reveal" style={delay(110)}>
@@ -75,23 +77,18 @@ export default function BehindTheBarPage() {
                 <path d="M12 11v8" />
                 <path d="M8 20h8" />
               </svg>
-              <h3>Poured into real glass</h3>
+              <h3>Every detail considered</h3>
               <p>
-                The right glass for every drink, chilled and garnished with care. It changes how a cocktail feels in your
-                hand.
+                Fresh juice, proper ice, the right glass and garnish. Every drink is measured and made to order, never
+                batched.
               </p>
             </div>
             <div className="reveal" style={delay(220)}>
               <svg {...iconProps}>
-                <path d="M3 11l9-7 9 7" />
-                <path d="M5 10v10h14V10" />
-                <path d="M10 20v-6h4v6" />
+                <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
               </svg>
-              <h3>At home, where it matters</h3>
-              <p>
-                Your kitchen island, your bar cart, your sideboard. No trailer and no crowd, just your people gathered around
-                your own bar.
-              </p>
+              <h3>The best drink they&apos;ve had</h3>
+              <p>That&apos;s the standard for every guest, from the first cocktail of the night to the last.</p>
             </div>
           </div>
         </div>
@@ -100,7 +97,7 @@ export default function BehindTheBarPage() {
       <section className="band pad">
         <div className="wrap">
           <p className="statement reveal">
-            <em>The milestones</em> and <em>the ordinary nights</em> both deserve a beautiful drink.
+            <em>For the nights</em> you want people <em>to remember.</em>
           </p>
         </div>
       </section>
