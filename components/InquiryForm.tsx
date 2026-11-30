@@ -171,7 +171,7 @@ export default function InquiryForm({ variant }: { variant: Variant }) {
             name="favorites"
             className="block"
             rows={3}
-            placeholder="Favorite spirits or cocktails, and anything you'd love to try."
+            placeholder="Your favorite spirits or cocktails and anything you'd love to try."
           />
         </div>
       ) : (
@@ -203,7 +203,7 @@ export default function InquiryForm({ variant }: { variant: Variant }) {
           rows={book ? 4 : 3}
           placeholder={
             behind
-              ? "Neighborhood, what you're celebrating, how you picture the night."
+              ? "Your neighborhood and how you picture the night."
               : book
                 ? "Venue or neighborhood, what you're celebrating, anything you already know you want."
                 : undefined

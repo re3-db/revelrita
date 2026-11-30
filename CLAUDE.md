@@ -41,8 +41,9 @@ deploy. A bug that builds does go live.
   old fashioned in real glass, `martiniOldFashionedCheers`).
   Its copy is about special nights people will remember, never ordinary ones: each drink designed for
   the occasion, every detail considered, the best drink the guests have had. Plain and confident,
-  never sentimental (Helen finds lines like "the margarita from your honeymoon" cheesy). Original
-  wording only, never another bar's.
+  never sentimental (Helen finds lines like "the margarita from your honeymoon" cheesy). Short plain
+  sentences with few commas (comma lists read as AI-written to her), and no "real glass, never
+  plastic". Original wording only, never another bar's.
 - `components/` holds shared pieces: `Nav` (sticky nav + full-screen menu), `Footer`,
   `ReviewCarousel` / `ReviewCards` / `Stars`, `InquiryForm` (`variant="home" | "book" | "behind"`),
   `DatePicker` (the form's calendar, with a "several possible dates" mode), `PressCards`, `JsonLd`, `HeroSlides`,
