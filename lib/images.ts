@@ -28,6 +28,7 @@ export { default as helen } from "@/public/images/helen.jpg";
 export { default as heroCartDusk } from "@/public/images/hero-cart-dusk.jpg";
 export { default as heroCartWindow } from "@/public/images/hero-cart-window.jpg";
 export { default as heroGuestsOrdering } from "@/public/images/hero-guests-ordering.jpg";
+export { default as heroOrangeGroveCart } from "@/public/images/hero-orange-grove-cart.jpg";
 export { default as heroPinkMargaritas } from "@/public/images/hero-pink-margaritas.jpg";
 export { default as heroWindowFlowers } from "@/public/images/hero-window-flowers.jpg";
 export { default as litSignGuests } from "@/public/images/lit-sign-guests.jpg";
