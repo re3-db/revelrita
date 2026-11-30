@@ -58,6 +58,8 @@ export async function sendInquiry(formData: FormData): Promise<InquiryResult> {
   }
 
   const name = field("name");
+  // Set by the /behind-the-bar form: in-home cocktail service, no cart
+  const behindTheBar = field("service") === "behind-the-bar";
   // The calendar sends each picked day as a YYYY-MM-DD `date`, plus `flexible=yes`
   // when the visitor is still choosing between several
   const flexible = field("flexible") === "yes";
@@ -70,6 +72,7 @@ export async function sendInquiry(formData: FormData): Promise<InquiryResult> {
       : "Still deciding"
     : date;
   const answers: [string, string][] = [
+    ...(behindTheBar ? [["Service", "Revelrita: Behind the Bar (in-home craft cocktails)"] as [string, string]] : []),
     ["Your name", name],
     ["Email", email],
     ["Cell phone", field("phone").slice(0, 40)],
@@ -78,6 +81,7 @@ export async function sendInquiry(formData: FormData): Promise<InquiryResult> {
     ["Guest count", field("guests")],
     ["What kind of event is it?", field("kind")],
     ["What are you thinking for drinks?", drinkLabels[field("drinks")] ?? ""],
+    ["What do you love to drink?", field("favorites")],
     ["Where is it, and what's the vibe?", field("vibe")],
   ];
   const firstName = name.split(/\s+/)[0];
@@ -101,6 +105,8 @@ export async function sendInquiry(formData: FormData): Promise<InquiryResult> {
       start: field("start"),
       end: field("end"),
       vibe: field("vibe"),
+      favorites: field("favorites"),
+      behindTheBar,
     },
     answers,
   );
@@ -119,12 +125,12 @@ export async function sendInquiry(formData: FormData): Promise<InquiryResult> {
     from: process.env.INQUIRY_NOTIFY_FROM || "Revelrita website <website@revelrita.com>",
     to: [process.env.INQUIRY_TO || "fun@revelrita.com"],
     reply_to: email,
-    subject: `${confirmed ? "" : "[Confirmation not sent] "}New inquiry from ${name || email}${forDate}`,
+    subject: `${confirmed ? "" : "[Confirmation not sent] "}New ${behindTheBar ? "Behind the Bar " : ""}inquiry from ${name || email}${forDate}`,
     ...inquiryEmail({
       name,
       answers,
       note: confirmed
-        ? `New inquiry! ${email} was sent the confirmation below. Hit reply to answer them directly.`
+        ? `New ${behindTheBar ? "Behind the Bar " : ""}inquiry! ${email} was sent the confirmation below. Hit reply to answer them directly.`
         : `New inquiry! The confirmation could NOT be sent to ${email} (check the address for typos). Hit reply to write to them.`,
       link: draftId ? { href: `${await siteOrigin()}/admin/${draftId}`, label: "Open the draft proposal" } : undefined,
     }),

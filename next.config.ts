@@ -4,10 +4,10 @@ import type { NextConfig } from "next";
  * Pages from the old Squarespace site (revelrita.com before the move to Vercel),
  * sent to their closest match here so search rankings and shared links carry over.
  * Permanent (308) so Google transfers the old page's ranking to the new one.
+ * (The old /behind-the-bar went to "/#story" until Behind the Bar got its own page there.)
  */
 const squarespaceRedirects: [from: string, to: string][] = [
   ["/home", "/"],
-  ["/behind-the-bar", "/#story"],
   ["/menu", "/packages"],
   ["/gallery-1", "/gallery"],
   ["/faqs-1", "/faq"],

@@ -225,6 +225,29 @@ export function bookingTotals(c: ProposalContent, picks: string[]) {
 /** In What's included for every package but beer and wine */
 export const MENU_INCLUDED = "Custom menu printed and framed";
 
+/** The standard What's in the number lines that don't fit Behind the Bar, and what they say there */
+const BEHIND_THE_BAR_NUMBER: Record<string, string> = {
+  "A prep day before your event | Shopping, batching, ice pickup. Everything ready before we pull up.":
+    "A prep day before your night | Shopping, fresh juice, ice pickup. Everything ready before I walk in.",
+  [NUMBER_CART]: "Setup, clean-up, everything you'd need for a bar |",
+};
+
+/** What's included for Behind the Bar (in-home craft cocktails): the standard list without the cart */
+export function behindTheBarIncluded(hours = "") {
+  return [
+    "Me behind your bar, in your home",
+    ...(hours ? [`${hours} of bar service`] : []),
+    "Craft cocktails made to order, never batched",
+    "Real glassware",
+    "Ice",
+    "Fresh citrus, herbs and garnishes",
+    "Mixers, juices and everything non-alcoholic for the cocktails",
+    "Setup and clean-up (we leave it cleaner than we found it)",
+    "Your shopping list, built and managed by me so you have the correct amount",
+    MENU_INCLUDED,
+  ].join("\n");
+}
+
 /** What every package includes (Helen's list), with the custom menu unless it's beer and wine */
 export function standardIncluded(withMenu = true) {
   return [
@@ -566,6 +589,10 @@ export type InquiryDetails = {
   start: string;
   end: string;
   vibe: string;
+  /** "What do you love to drink?" (the Behind the Bar form only) */
+  favorites?: string;
+  /** From the /behind-the-bar form: Helen bartending in their home, no cart */
+  behindTheBar?: boolean;
 };
 
 /** "Saturday, June 13, 2027" for a YYYY-MM-DD date, without time zone shifts. */
@@ -616,12 +643,29 @@ export function contentFromInquiry(inquiry: InquiryDetails): ProposalContent {
     mockMenu({
       drinks: inquiry.drinks,
       kind,
-      vibe: inquiry.vibe,
+      vibe: [inquiry.vibe, inquiry.favorites ?? ""].join(" "),
       name: firstName,
       eventType: content.eventType,
       date: inquiry.dates[0],
     }),
   );
+  if (inquiry.behindTheBar) {
+    // In their home, no cart: cocktails (and zero proof) only, and a price line that says so
+    content.included = behindTheBarIncluded(content.serviceWindow);
+    content.menu = content.menu.split("\n# Beer and wine")[0];
+    content.inTheNumber = content.inTheNumber
+      .split("\n")
+      .map((line) => BEHIND_THE_BAR_NUMBER[line.trim()] ?? line)
+      .join("\n");
+    content.photos = content.photos.filter((key) => key !== "cart");
+    content.pricing = [
+      {
+        label: `Behind the Bar, in-home craft cocktails${content.serviceWindow ? `, ${content.serviceWindow}` : ""}`,
+        amount: "",
+        note: "",
+      },
+    ];
+  }
   return content;
 }
 

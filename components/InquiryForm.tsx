@@ -5,7 +5,7 @@ import { sendInquiry, type InquiryResult } from "@/app/actions";
 import DatePicker from "@/components/DatePicker";
 import { delay } from "@/lib/site";
 
-type Variant = "home" | "book";
+type Variant = "home" | "book" | "behind";
 
 const drinkChoices = (variant: Variant) => [
   { value: "beer-wine", label: "Beer and wine" },
@@ -19,11 +19,15 @@ const drinkChoices = (variant: Variant) => [
 
 /**
  * The "Check your date" inquiry form. The home page shows a shorter version on
- * a sky card; /book adds placeholders and an event-type field. Once sent, the
- * fields give way to a thank-you message.
+ * a sky card; /book adds placeholders and an event-type field. /behind-the-bar
+ * is the /book version for in-home cocktail service: it asks what they love to
+ * drink instead of the package question, and tags the inquiry with its service.
+ * Once sent, the fields give way to a thank-you message.
  */
 export default function InquiryForm({ variant }: { variant: Variant }) {
-  const book = variant === "book";
+  // Behind the Bar uses the full /book layout
+  const book = variant !== "home";
+  const behind = variant === "behind";
   const [result, setResult] = useState<InquiryResult | null>(null);
   const [pending, startTransition] = useTransition();
   const note = useRef<HTMLParagraphElement>(null);
@@ -84,7 +88,12 @@ export default function InquiryForm({ variant }: { variant: Variant }) {
 
   return (
     <form className={cardClass} style={delay(120)} onSubmit={onSubmit}>
-      <input type="hidden" name="source" value={book ? "Book page" : "Home page"} />
+      <input
+        type="hidden"
+        name="source"
+        value={behind ? "Behind the Bar page" : book ? "Book page" : "Home page"}
+      />
+      {behind && <input type="hidden" name="service" value="behind-the-bar" />}
       <div aria-hidden="true" className="absolute left-[-9999px]">
         <label htmlFor={`${variant}-company`}>Company</label>
         <input id={`${variant}-company`} name="company" tabIndex={-1} autoComplete="off" />
@@ -143,26 +152,49 @@ export default function InquiryForm({ variant }: { variant: Variant }) {
 
       {book && (
         <div className={gap}>
-          <label htmlFor="book-kind">What kind of event is it?</label>
-          <input id="book-kind" name="kind" placeholder="Wedding, birthday, work party, something else" />
+          <label htmlFor={`${variant}-kind`}>{behind ? "What's the occasion?" : "What kind of event is it?"}</label>
+          <input
+            id={`${variant}-kind`}
+            name="kind"
+            placeholder={
+              behind ? "Dinner party, birthday, holiday night in, something else" : "Wedding, birthday, work party, something else"
+            }
+          />
+        </div>
+      )}
+
+      {behind ? (
+        <div className={gap}>
+          <label htmlFor="behind-favorites">What do you love to drink?</label>
+          <textarea
+            id="behind-favorites"
+            name="favorites"
+            className="block"
+            rows={3}
+            placeholder="Favorite spirits or cocktails, and anything you'd love to try."
+          />
+        </div>
+      ) : (
+        <div className={gap}>
+          <label>What are you thinking for drinks?</label>
+          <div className="choices">
+            {drinkChoices(variant).map((c) => (
+              <label className="choice" key={c.value}>
+                <input type="radio" name="drinks" value={c.value} />
+                <span>{c.label}</span>
+              </label>
+            ))}
+          </div>
         </div>
       )}
 
       <div className={gap}>
-        <label>What are you thinking for drinks?</label>
-        <div className="choices">
-          {drinkChoices(variant).map((c) => (
-            <label className="choice" key={c.value}>
-              <input type="radio" name="drinks" value={c.value} />
-              <span>{c.label}</span>
-            </label>
-          ))}
-        </div>
-      </div>
-
-      <div className={gap}>
         <label htmlFor={`${variant}-vibe`}>
-          {book ? "Where is it, and what's the vibe?" : "Venue, and the vibe you're going for"}
+          {behind
+            ? "Where's home, and what's the vibe?"
+            : book
+              ? "Where is it, and what's the vibe?"
+              : "Venue, and the vibe you're going for"}
         </label>
         <textarea
           id={`${variant}-vibe`}
@@ -170,7 +202,11 @@ export default function InquiryForm({ variant }: { variant: Variant }) {
           className="block"
           rows={book ? 4 : 3}
           placeholder={
-            book ? "Venue or neighborhood, what you're celebrating, anything you already know you want." : undefined
+            behind
+              ? "Neighborhood, what you're celebrating, how you picture the night."
+              : book
+                ? "Venue or neighborhood, what you're celebrating, anything you already know you want."
+                : undefined
           }
         />
       </div>

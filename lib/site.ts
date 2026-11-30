@@ -15,6 +15,7 @@ export const pages = [
   { href: "/", label: "Home" },
   { href: "/events", label: "Events" },
   { href: "/cart", label: "The cart" },
+  { href: "/behind-the-bar", label: "Behind the Bar" },
   { href: "/packages", label: "Packages" },
   { href: "/calculator", label: "Drink calculator" },
   { href: "/gallery", label: "Gallery" },

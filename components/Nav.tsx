@@ -10,6 +10,7 @@ import { contact, pages } from "@/lib/site";
 const centerLinks = [
   { href: "/events", label: "Events" },
   { href: "/packages", label: "Packages" },
+  { href: "/behind-the-bar", label: "Behind the Bar" },
   { href: "/gallery", label: "Gallery" },
 ];
 

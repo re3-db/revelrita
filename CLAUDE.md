@@ -29,14 +29,17 @@ deploy. A bug that builds does go live.
 ## Layout
 
 - `app/(site)/` is the marketing site: its root layout (`app/(site)/layout.tsx`, nav + footer) and
-  one folder per page: `/` (home), `/events`, `/cart`, `/packages`, `/calculator`,
+  one folder per page: `/` (home), `/events`, `/cart`, `/behind-the-bar`, `/packages`, `/calculator`,
   `/gallery`, `/press`, `/faq`, `/book`. Each page sets its own `metadata` (title uses the
   `"%s | Revelrita"` template from `app/(site)/layout.tsx`).
 - `app/(proposals)/` is a second root layout for `/admin` and `/proposal`, see "Proposals" below.
   Navigating between the two groups is a full page load; that's expected.
-- `app/actions.ts` is the `sendInquiry` server action behind both "Check your date" forms.
+- `app/actions.ts` is the `sendInquiry` server action behind every "Check your date" form.
+- `/behind-the-bar` is **Revelrita: Behind the Bar**, Helen's in-home service: no trailer, her
+  behind the client's own bar, craft cocktails made to order (never batched) in real glassware. Keep
+  cart photos (and drinks in cups) off that page; it has no drink photo until there are in-home ones.
 - `components/` holds shared pieces: `Nav` (sticky nav + full-screen menu), `Footer`,
-  `ReviewCarousel` / `ReviewCards` / `Stars`, `InquiryForm` (`variant="home" | "book"`),
+  `ReviewCarousel` / `ReviewCards` / `Stars`, `InquiryForm` (`variant="home" | "book" | "behind"`),
   `DatePicker` (the form's calendar, with a "several possible dates" mode), `PressCards`, `JsonLd`, `HeroSlides`,
   `DrinkCalculator`, `ContactLinks`, `RevealObserver`.
 - `lib/site.ts` has contact details, the page list (drives the menu), and `delay()`.
@@ -110,6 +113,12 @@ Env vars (see `.env.example`; set them in Vercel for Production and Preview):
 
 Sending a proposal also goes through Resend, from `INQUIRY_FROM`. Helen's copy is a separate email to
 `INQUIRY_TO` from `INQUIRY_NOTIFY_FROM` (reply-to the client, note on top), for the same BCC reason.
+
+The Behind the Bar form (`variant="behind"`) sends `service=behind-the-bar`: its answers start with a
+"Service" row, Helen's subject says "New Behind the Bar inquiry", it asks "What do you love to drink?"
+(`favorites`) instead of the package question, and its draft proposal (`contentFromInquiry`) has no
+cart: `behindTheBarIncluded`, a "Behind the Bar, in-home craft cocktails" price line, no beer and wine
+on the mock-up menu, no cart photo, and the cart/batching lines of What's in the number reworded.
 
 The form has a hidden `company` honeypot field. If a bot fills it, the action returns success without sending.
 
