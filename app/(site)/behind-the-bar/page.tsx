@@ -34,7 +34,8 @@ export default function BehindTheBarPage() {
             </h1>
             <p className="lede">
               There&apos;s an art to curating drinks for the moments that matter. Revelrita: Behind the Bar brings it into
-              your home, with a menu built for your occasion and every cocktail made to order in real glassware.
+              your home, with a menu built for your occasion and every cocktail made to order with the thoughtfulness your
+              event deserves.
             </p>
             <a className="btn mt-[26px]" href="#inquire">
               Check your date
