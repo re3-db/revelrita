@@ -38,9 +38,12 @@ export { default as margaritasAbove } from "@/public/images/margaritas-above.jpg
 export { default as margaritasBarTop } from "@/public/images/margaritas-bar-top.jpg";
 export { default as margaritasCheers } from "@/public/images/margaritas-cheers.jpg";
 export { default as martiniOldFashionedCheers } from "@/public/images/martini-old-fashioned-cheers.jpg";
+export { default as martiniCoupeOlive } from "@/public/images/martini-coupe-olive.jpg";
 export { default as pinkSunsetGuests } from "@/public/images/pink-sunset-guests.jpg";
+export { default as rosemarySmokeCocktail } from "@/public/images/rosemary-smoke-cocktail.jpg";
 export { default as signBarMenu } from "@/public/images/sign-bar-menu.jpg";
 export { default as stringLights } from "@/public/images/string-lights.jpg";
+export { default as whiskeySourSunlight } from "@/public/images/whiskey-sour-sunlight.jpg";
 export { default as weddingOrangeGrove } from "@/public/images/wedding-orange-grove.jpg";
 export { default as windowMenuFlowers } from "@/public/images/window-menu-flowers.jpg";
 
