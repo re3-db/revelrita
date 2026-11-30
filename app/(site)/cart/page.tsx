@@ -63,6 +63,13 @@ export default function CartPage() {
               </Link>{" "}
               page.
             </p>
+            <p className="text-muted mt-[12px]">
+              Hosting something smaller at home?{" "}
+              <Link href="/behind-the-bar" className="text-ember font-semibold">
+                Behind the Bar
+              </Link>{" "}
+              brings a private bartender inside, no cart needed.
+            </p>
           </div>
           <div className="reveal" style={delay(120)}>
             <Image className="tall" src={cartSunset} alt="The cart at a party under a sunset sky" sizes="(max-width: 1000px) 100vw, 50vw" />
