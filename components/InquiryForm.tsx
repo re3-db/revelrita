@@ -171,7 +171,7 @@ export default function InquiryForm({ variant }: { variant: Variant }) {
             name="favorites"
             className="block"
             rows={3}
-            placeholder="Favorite spirits or cocktails, and anything you'd love to try."
+            placeholder="Favorite spirits or cocktails, a drink that means something to you, anything you'd love to try."
           />
         </div>
       ) : (

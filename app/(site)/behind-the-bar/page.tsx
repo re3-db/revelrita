@@ -8,7 +8,7 @@ import { delay } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Behind the Bar",
   description:
-    "Revelrita: Behind the Bar is in-home craft cocktail bartending around San Diego. No trailer: drinks made to order and served in real glassware, like a speakeasy in your living room.",
+    "Revelrita: Behind the Bar is in-home craft cocktail bartending around San Diego: a cocktail menu written around you, every drink made to order and served in real glassware.",
   alternates: { canonical: "/behind-the-bar" },
 };
 
@@ -30,12 +30,12 @@ export default function BehindTheBarPage() {
           <div className="reveal">
             <p className="eyebrow">Revelrita: Behind the Bar</p>
             <h1 className="mt-[16px]">
-              A speakeasy <em className="font-fancy font-normal italic text-orange">in your living room.</em>
+              Cocktails that <em className="font-fancy font-normal italic text-orange">feel like you.</em>
             </h1>
             <p className="lede">
-              No trailer this time. Just me behind your bar, shaking and stirring craft cocktails to order and serving them
-              in real glassware. It&apos;s the cocktail bar you&apos;d wait for a table at, except it&apos;s your house and
-              your people.
+              I come to your home and pour a menu written around you: the bourbon your dad swears by, the margarita from
+              your honeymoon, the drink you&apos;ve been meaning to try. Every cocktail made to order and served in real
+              glassware, for the people you love most.
             </p>
             <a className="btn mt-[26px]" href="#inquire">
               Check your date
@@ -55,17 +55,17 @@ export default function BehindTheBarPage() {
 
       <section className="deep pad">
         <div className="wrap">
-          <h2 className="big reveal">Same Revelrita. A different kind of night.</h2>
+          <h2 className="big reveal">Made slowly, with care.</h2>
           <div className="cols">
             <div className="reveal">
               <svg {...iconProps}>
                 <path d="M8 3h8l-1 4H9z" />
                 <path d="M9 7h6l1 14H8z" />
               </svg>
-              <h3>Made to order</h3>
+              <h3>Made in the moment</h3>
               <p>
-                Nothing batched, nothing poured from a pitcher. Every drink is measured, shaken or stirred the moment it&apos;s
-                ordered, the way a proper cocktail bar does it.
+                Nothing batched, nothing waiting in a pitcher. Each drink is measured, shaken or stirred when it&apos;s asked
+                for, because every pour deserves its own moment.
               </p>
             </div>
             <div className="reveal" style={delay(110)}>
@@ -74,8 +74,11 @@ export default function BehindTheBarPage() {
                 <path d="M12 11v8" />
                 <path d="M8 20h8" />
               </svg>
-              <h3>Real glassware</h3>
-              <p>The right glass for every drink, chilled and garnished properly. Not a plastic cup in the house.</p>
+              <h3>Poured into real glass</h3>
+              <p>
+                The right glass for every drink, chilled and garnished with care. It changes how a cocktail feels in your
+                hand.
+              </p>
             </div>
             <div className="reveal" style={delay(220)}>
               <svg {...iconProps}>
@@ -83,10 +86,10 @@ export default function BehindTheBarPage() {
                 <path d="M5 10v10h14V10" />
                 <path d="M10 20v-6h4v6" />
               </svg>
-              <h3>Your bar, upgraded</h3>
+              <h3>At home, where it matters</h3>
               <p>
-                I set up wherever you pour at home: the kitchen island, a bar cart, the sideboard. No trailer to park, no
-                outlet to find.
+                Your kitchen island, your bar cart, your sideboard. No trailer and no crowd, just your people gathered around
+                your own bar.
               </p>
             </div>
           </div>
@@ -96,7 +99,7 @@ export default function BehindTheBarPage() {
       <section className="band pad">
         <div className="wrap">
           <p className="statement reveal">
-            <em>The best seat</em> in the house is <em>at your own bar.</em>
+            <em>The milestones</em> and <em>the ordinary nights</em> both deserve a beautiful drink.
           </p>
         </div>
       </section>
@@ -117,7 +120,7 @@ export default function BehindTheBarPage() {
               </li>
               <li>
                 <span>The drinks</span>
-                <span>Craft cocktails, made to order</span>
+                <span>Written for you, made to order</span>
               </li>
               <li>
                 <span>Glassware</span>
@@ -134,27 +137,30 @@ export default function BehindTheBarPage() {
 
       <section className="pad bg-sky">
         <div className="wrap">
-          <h2 className="big center reveal">How it works</h2>
+          <h2 className="big center reveal">How it comes together</h2>
           <div className="steps">
             <div className="step reveal">
               <p className="num">01</p>
-              <h3>We talk drinks</h3>
+              <h3>Tell me your story</h3>
               <p>
-                Tell me what you love to drink and what your guests do. I&apos;ll write a menu around it, from the classics
-                to something new.
+                What you love to drink, what you&apos;re celebrating, who will be there. A favorite trip, a family recipe,
+                an inside joke. It all finds its way into the glass.
               </p>
             </div>
             <div className="step reveal" style={delay(110)}>
               <p className="num">02</p>
-              <h3>I send the list</h3>
-              <p>Your shopping list, down to the bottle, so there is no guesswork and you pay store prices.</p>
+              <h3>I write your menu</h3>
+              <p>
+                A short menu built around you, named for your night, printed and framed. Then your shopping list, down to
+                the bottle, at store prices.
+              </p>
             </div>
             <div className="step reveal" style={delay(220)}>
               <p className="num">03</p>
-              <h3>I take over the bar</h3>
+              <h3>You savor it</h3>
               <p>
-                I arrive early with my tools, fresh juice and garnishes, pour all night, and leave your kitchen cleaner
-                than I found it.
+                I arrive early with my tools, fresh juice and garnishes, make every drink to order, and leave your kitchen
+                cleaner than I found it.
               </p>
             </div>
           </div>
@@ -166,8 +172,8 @@ export default function BehindTheBarPage() {
           <div className="reveal">
             <h2 className="big">Pull up a stool.</h2>
             <p className="lede text-ink">
-              Tell me the date, the occasion and what you love to drink. I&apos;ll come back with availability and a few
-              ideas for your menu.
+              Tell me the date, what you&apos;re celebrating and what you love to drink. I&apos;ll come back with
+              availability and the first few lines of your menu.
             </p>
             <ContactLinks className="mt-[18px]" />
           </div>
