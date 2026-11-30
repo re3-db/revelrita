@@ -46,7 +46,8 @@ deploy. A bug that builds does go live.
   plastic". Original wording only, never another bar's. It's for groups of 15 or fewer (special
   occasions, dinner parties, intimate nights in); bigger parties are pointed to the cart.
   Its "A look behind the bar" gallery (`PhotoCarousel`) is the cocktail photos Helen picked: add more
-  to its `photos` list. The home page has a deep blue Behind the Bar section (`#behind-the-bar`, after `#cart`) linking to it.
+  to its `photos` list. The home page has a deep blue Behind the Bar section (`#behind-the-bar`, after `#cart`) linking to it,
+  and `/cart` and `/packages` each have a one-line "Hosting ... at home?" link to it.
   Helen likes the voice of an intimate neighborhood cocktail bar: classy, warm, unhurried.
 - `components/` holds shared pieces: `Nav` (sticky nav + full-screen menu), `Footer`,
   `ReviewCarousel` / `ReviewCards` / `Stars`, `InquiryForm` (`variant="home" | "book" | "behind"`),

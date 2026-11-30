@@ -69,6 +69,13 @@ export default function PackagesPage() {
               </p>
             </div>
           </div>
+          <p className="center reveal mt-[30px] mb-0 text-muted">
+            Hosting 15 or fewer at home?{" "}
+            <Link href="/behind-the-bar" className="text-ember font-semibold">
+              Behind the Bar
+            </Link>{" "}
+            is our private bartending service, with no cart needed.
+          </p>
         </div>
       </section>
 
