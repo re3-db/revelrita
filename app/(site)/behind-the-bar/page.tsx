@@ -4,7 +4,8 @@ import Link from "next/link";
 import ContactLinks from "@/components/ContactLinks";
 import InquiryForm from "@/components/InquiryForm";
 import JsonLd from "@/components/JsonLd";
-import { martiniOldFashionedCheers } from "@/lib/images";
+import PhotoCarousel from "@/components/PhotoCarousel";
+import { martiniCoupeOlive, martiniOldFashionedCheers, rosemarySmokeCocktail, whiskeySourSunlight } from "@/lib/images";
 import { businessSchema } from "@/lib/schema";
 import { delay, siteUrl } from "@/lib/site";
 
@@ -129,6 +130,25 @@ export default function BehindTheBarPage() {
         </div>
       </section>
 
+      <section className="pad bg-blush">
+        <div className="wrap">
+          <h2 className="big reveal">A look behind the bar</h2>
+          <div className="reveal mt-[34px]" style={delay(100)}>
+            <PhotoCarousel
+              photos={[
+                { src: whiskeySourSunlight, alt: "A whiskey sour with a lemon twist in afternoon sunlight" },
+                {
+                  src: rosemarySmokeCocktail,
+                  alt: "A smoked cocktail in a cut crystal glass with a sprig of rosemary on a piano",
+                  position: "50% 62%",
+                },
+                { src: martiniCoupeOlive, alt: "A martini with an olive in a vintage coupe" },
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
       <section className="pad">
         <div className="wrap duo items-start">
           <div className="reveal">
@@ -187,10 +207,7 @@ export default function BehindTheBarPage() {
             <div className="step reveal" style={delay(110)}>
               <p className="num">02</p>
               <h3>I design your menu</h3>
-              <p>
-                You get a menu made for your event and printed in a frame. I also send a shopping list so you buy exactly
-                what you need.
-              </p>
+              <p>Your menu is designed around exactly what you love to drink and the feel of your night.</p>
             </div>
             <div className="step reveal" style={delay(220)}>
               <p className="num">03</p>
