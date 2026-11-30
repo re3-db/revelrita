@@ -24,12 +24,10 @@ const heroSlides = [
 
 const occasions = [
   {
-    src: img.heroOrangeGroveCart,
-    alt: "Wedding guests at the sky blue cart in an orange grove at golden hour",
+    src: img.weddingCocktailHourGrove,
+    alt: "Wedding guests gathered around the sky blue cart in an orange grove during cocktail hour",
     title: "Weddings",
     body: "Cocktail hour, reception, and a signature drink that is actually about you two.",
-    // A tall photo in a squarish tile: frame the cart and guests, not the sky
-    position: "50% 75%",
   },
   { src: img.cartLawnGuests, alt: "The bar cart on a lawn with guests ordering drinks", title: "Work parties", body: "The company event nobody sneaks out of early." },
   { src: img.crowdBackyard, alt: "A crowd with drinks around the cart in a backyard", title: "Birthdays and backyards", body: "Your driveway, suddenly the best bar in the neighborhood." },
@@ -88,7 +86,6 @@ export default function HomePage() {
                 <Image
                   src={o.src}
                   alt={o.alt}
-                  style={"position" in o ? { objectPosition: o.position } : undefined}
                   sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 25vw"
                 />
                 <h3>{o.title}</h3>
