@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 
 const heroSlides = [
   { src: img.heroCartWindow, alt: "The Revelrita bar cart window with a live edge bar top, wine bottles and a framed cocktail menu" },
+  { src: img.heroOrangeGroveCart, alt: "Wedding guests at the sky blue cart in an orange grove at golden hour, with mountains behind" },
   { src: img.heroWindowFlowers, alt: "The cart window with fresh flowers, a framed cocktail menu and the revelrita sign" },
   { src: img.heroGuestsOrdering, alt: "Guests ordering drinks at the cart window at a party" },
   { src: img.heroPinkMargaritas, alt: "Two pink margaritas with dried lime wheels on the live edge bar top" },
@@ -22,7 +23,14 @@ const heroSlides = [
 ];
 
 const occasions = [
-  { src: img.friendsMargaritasGoldenHour, alt: "Three friends with margaritas at golden hour", title: "Weddings", body: "Cocktail hour, reception, and a signature drink that is actually about you two." },
+  {
+    src: img.heroOrangeGroveCart,
+    alt: "Wedding guests at the sky blue cart in an orange grove at golden hour",
+    title: "Weddings",
+    body: "Cocktail hour, reception, and a signature drink that is actually about you two.",
+    // A tall photo in a squarish tile: frame the cart and guests, not the sky
+    position: "50% 75%",
+  },
   { src: img.cartLawnGuests, alt: "The bar cart on a lawn with guests ordering drinks", title: "Work parties", body: "The company event nobody sneaks out of early." },
   { src: img.crowdBackyard, alt: "A crowd with drinks around the cart in a backyard", title: "Birthdays and backyards", body: "Your driveway, suddenly the best bar in the neighborhood." },
   { src: img.guestLaughing, alt: "A guest laughing and raising a drink", title: "Pop-ups", body: "A bar people photograph before they order from it." },
@@ -77,7 +85,12 @@ export default function HomePage() {
           <div className="occ-grid">
             {occasions.map((o, i) => (
               <a key={o.title} className="occ reveal" href="#inquire" style={delay(i * 90)}>
-                <Image src={o.src} alt={o.alt} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 25vw" />
+                <Image
+                  src={o.src}
+                  alt={o.alt}
+                  style={"position" in o ? { objectPosition: o.position } : undefined}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 25vw"
+                />
                 <h3>{o.title}</h3>
                 <p>{o.body}</p>
               </a>
