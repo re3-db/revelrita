@@ -198,6 +198,32 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="deep pad" id="behind-the-bar">
+        <div className="wrap split">
+          <div className="reveal">
+            <p className="eyebrow text-blush">Revelrita: Behind the Bar</p>
+            <h2 className="big mt-[14px]">
+              An intimate cocktail bar <em className="font-fancy font-normal italic text-peach">in your own home.</em>
+            </h2>
+            <p className="lede text-[#D6E7F0]">
+              For smaller gatherings, Revelrita comes inside. A private bartender pours a carefully curated menu behind
+              your own bar, one cocktail at a time, for an evening your guests will remember.
+            </p>
+            <Link className="btn cream mt-[26px]" href="/behind-the-bar">
+              Discover Behind the Bar
+            </Link>
+          </div>
+          <div className="reveal" style={delay(120)}>
+            <Image
+              className="tall h-[clamp(420px,46vw,600px)] object-[50%_55%]"
+              src={img.martiniOldFashionedCheers}
+              alt="A martini with olives and an old fashioned raised for a toast"
+              sizes="(max-width: 1000px) 100vw, 50vw"
+            />
+          </div>
+        </div>
+      </section>
+
       <section className="story pad" id="story">
         <div className="wrap split">
           <div className="reveal">
