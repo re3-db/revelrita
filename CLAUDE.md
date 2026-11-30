@@ -43,7 +43,8 @@ deploy. A bug that builds does go live.
   the occasion, every detail considered, the best drink the guests have had. Plain and confident,
   never sentimental (Helen finds lines like "the margarita from your honeymoon" cheesy). Short plain
   sentences with few commas (comma lists read as AI-written to her), and no "real glass, never
-  plastic". Original wording only, never another bar's.
+  plastic". Original wording only, never another bar's. It's for groups of 15 or fewer (special
+  occasions, dinner parties, intimate nights in); bigger parties are pointed to the cart.
 - `components/` holds shared pieces: `Nav` (sticky nav + full-screen menu), `Footer`,
   `ReviewCarousel` / `ReviewCards` / `Stars`, `InquiryForm` (`variant="home" | "book" | "behind"`),
   `DatePicker` (the form's calendar, with a "several possible dates" mode), `PressCards`, `JsonLd`, `HeroSlides`,
@@ -80,6 +81,10 @@ deploy. A bug that builds does go live.
 - `lib/schema.ts` is the schema.org `LocalBusiness` JSON-LD rendered on every page (via `JsonLd` in the
   root layout). It pulls contact details from `lib/site.ts` and articles from `lib/press.ts`.
 - `/faq` also renders `FAQPage` JSON-LD from its `faqs` list. Answers that contain JSX need a plain `text`.
+- `/behind-the-bar` should rank for "private bartender", "craft cocktails at home" and "cocktail
+  catering" in San Diego: its `<title>` and description lead with those words, it renders a `Service`
+  JSON-LD (provider: the business's `@id`), and the FAQ's "Can you bartend a private party at home?"
+  links to it. Keep those phrases in its title, description and visible copy when editing it.
 
 ## Images
 

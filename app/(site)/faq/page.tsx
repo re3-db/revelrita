@@ -52,6 +52,20 @@ const faqs: { q: string; a: React.ReactNode; text?: string }[] = [
     a: "We have poured for parties of every size, including events north of 250 people and engagement parties just under 30. Tell us your headcount and we will staff to it.",
   },
   {
+    q: "Can you bartend a private party at home?",
+    a: (
+      <>
+        Yes. That&apos;s{" "}
+        <Link href="/behind-the-bar" className="text-ember font-semibold">
+          Revelrita: Behind the Bar
+        </Link>
+        , a private bartender in your home making craft cocktails to order. No cart needed. It&apos;s designed for groups
+        of 15 or fewer.
+      </>
+    ),
+    text: "Yes. That's Revelrita: Behind the Bar, a private bartender in your home making craft cocktails to order. No cart needed. It's designed for groups of 15 or fewer. See revelrita.com/behind-the-bar.",
+  },
+  {
     q: "What does it cost?",
     a: (
       <>
