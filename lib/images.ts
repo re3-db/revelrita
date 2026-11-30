@@ -37,6 +37,7 @@ export { default as margaritaRaised } from "@/public/images/margarita-raised.jpg
 export { default as margaritasAbove } from "@/public/images/margaritas-above.jpg";
 export { default as margaritasBarTop } from "@/public/images/margaritas-bar-top.jpg";
 export { default as margaritasCheers } from "@/public/images/margaritas-cheers.jpg";
+export { default as martiniOldFashionedCheers } from "@/public/images/martini-old-fashioned-cheers.jpg";
 export { default as pinkSunsetGuests } from "@/public/images/pink-sunset-guests.jpg";
 export { default as signBarMenu } from "@/public/images/sign-bar-menu.jpg";
 export { default as stringLights } from "@/public/images/string-lights.jpg";

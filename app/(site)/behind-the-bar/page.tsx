@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import ContactLinks from "@/components/ContactLinks";
 import InquiryForm from "@/components/InquiryForm";
-import { drinksMenuFrame } from "@/lib/images";
+import { martiniOldFashionedCheers } from "@/lib/images";
 import { delay } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -42,10 +42,11 @@ export default function BehindTheBarPage() {
             </a>
           </div>
           <div className="reveal" style={delay(120)}>
+            {/* A portrait photo, so a taller box than .tall's to keep both glasses in frame */}
             <Image
-              className="tall"
-              src={drinksMenuFrame}
-              alt="A cocktail menu in a gold frame on a wooden bar"
+              className="tall h-[clamp(440px,48vw,640px)] object-[50%_55%]"
+              src={martiniOldFashionedCheers}
+              alt="A martini with olives and an old fashioned in real glassware, raised for a toast"
               sizes="(max-width: 1000px) 100vw, 50vw"
               preload
             />
