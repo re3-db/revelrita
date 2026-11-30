@@ -38,6 +38,8 @@ deploy. A bug that builds does go live.
 - `/behind-the-bar` is **Revelrita: Behind the Bar**, Helen's in-home service: no trailer, her
   behind the client's own bar, craft cocktails made to order (never batched) in real glassware. Keep
   cart photos (and drinks in cups) off that page; it has no drink photo until there are in-home ones.
+  Its copy is warm and story-led, Helen's pick: a menu written around the people drinking it, the
+  milestones and the ordinary nights. Original wording only, never another bar's.
 - `components/` holds shared pieces: `Nav` (sticky nav + full-screen menu), `Footer`,
   `ReviewCarousel` / `ReviewCards` / `Stars`, `InquiryForm` (`variant="home" | "book" | "behind"`),
   `DatePicker` (the form's calendar, with a "several possible dates" mode), `PressCards`, `JsonLd`, `HeroSlides`,
